@@ -1831,7 +1831,7 @@
             try { window.speechSynthesis.cancel(); } catch (e) {}
             playViaWebAudioAndHtml5Fallback(lines.slice(idx), token);
           }
-        }, 750);
+        }, 5000);
 
         utter.onstart = function() {
           started = true;
