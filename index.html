@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>VOA Lesson 25: “Watch Out!” — Listening &amp; Speech Comprehension</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-bg: #e7f0f3;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fbeae8;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e9f3ee;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --subtle-border: 1px solid var(--border-subtle);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Focused Tool Type Scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Dossier Header (Briefing Treatment #1 & #2) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 68ch;
+      line-height: 1.45;
+    }
+
+    /* Figure cards (Briefing Treatment #3) */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.625rem;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Top KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Catch Americana Symbol Chips */
+    .symbol-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .symbol-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .symbol-chip.unlocked {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+      border-color: var(--primary-container);
+      font-weight: 600;
+    }
+
+    /* Asymmetric Main Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question Studio Header */
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .speaker-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .tag-gold {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .tag-status-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-status-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .tag-status-err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .tag-status-info {
+      background: var(--secondary-bg);
+      color: var(--secondary);
+    }
+
+    /* Audio Listening Deck (Warm stone band with 1.5px black top rule) */
+    .audio-deck {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .audio-deck-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .audio-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .speed-group {
+      display: inline-flex;
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .speed-btn {
+      background: transparent;
+      border: none;
+      border-right: var(--card-border);
+      padding: 0.45rem 0.65rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .speed-btn:last-child { border-right: none; }
+    .speed-btn:hover { background: var(--surface-container); color: var(--on-surface); }
+    .speed-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Audio Visualizer Canvas */
+    .viz-wrap {
+      position: relative;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    #audio-visualizer {
+      display: block;
+      width: 100%;
+      height: 64px;
+      min-height: 64px;
+    }
+    .viz-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Native HTML5 Audio Player Fallback Wrapper */
+    .html5-audio-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .html5-audio-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    audio#fallback-audio-el {
+      width: 100%;
+      height: 40px;
+      border-radius: var(--rounded);
+    }
+
+    /* Dialogue Transcript Toggle & Panel */
+    .transcript-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .dialogue-box {
+      margin-top: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .dialogue-box[hidden] { display: none; }
+    .dialogue-line {
+      display: grid;
+      grid-template-columns: 5.25rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .dialogue-line.speaking {
+      background: var(--warning-bg);
+    }
+    .dialogue-speaker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--secondary);
+      padding-top: 0.125rem;
+    }
+    .dialogue-text {
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    /* Comprehension Question Block */
+    .question-block {
+      margin-bottom: var(--space-lg);
+    }
+    .question-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .hint-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .hint-box[hidden] { display: none; }
+
+    /* Speech-to-Text + Fallback Answer Section */
+    .answer-section {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stt-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .stt-status-text {
+      flex: 1 1 220px;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+    .stt-status-text strong { color: var(--on-surface); }
+
+    .answer-textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      line-height: 1.5;
+      resize: vertical;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .answer-textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 2.5px var(--focus);
+    }
+    .answer-textarea:disabled {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      cursor: not-allowed;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--subtle-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-mic {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .btn-mic:hover:not(:disabled) {
+      background: var(--primary);
+    }
+    .btn-mic.listening {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: 0 0 0 3px var(--error-bg);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.84375rem;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Evaluation Feedback Callout */
+    .feedback-card {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-card[hidden] { display: none; }
+    .feedback-card.is-correct {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .feedback-card.is-partial {
+      background: var(--warning-bg);
+      border-left-color: var(--warning);
+    }
+    .feedback-card.is-wrong {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+    .feedback-title {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .feedback-model {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      padding-top: var(--space-xs);
+      border-top: var(--card-border);
+      margin-top: var(--space-xs);
+    }
+
+    /* Right Sidebar */
+    .sidebar-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Question Index List */
+    .q-index-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .q-index-btn {
+      width: 100%;
+      min-height: 44px;
+      display: grid;
+      grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .q-index-btn:hover { background: var(--surface-container-high); }
+    .q-index-btn[aria-current="step"] {
+      background: var(--surface-container-low);
+      box-shadow: inset 3px 0 0 var(--primary-container), 0 0 0 1px var(--outline);
+    }
+    .q-index-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .q-index-badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .q-index-badge.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .q-index-badge.partial {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Controls & Select */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .diag-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.8125rem;
+    }
+    .diag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.35rem 0;
+      border-bottom: var(--card-border);
+    }
+    .diag-item:last-child { border-bottom: none; }
+    .diag-key {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .diag-val {
+      font-weight: 600;
+      text-align: right;
+    }
+    .diag-val.ok { color: var(--positive); }
+    .diag-val.warn { color: var(--tertiary); }
+
+    /* Clickable Vocabulary Chips */
+    .vocab-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .vocab-btn {
+      min-height: 44px;
+      padding: 0.35rem 0.7rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .vocab-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Full Lesson Script Drawer at Bottom */
+    .full-script-card {
+      margin-top: var(--space-sm);
+    }
+    .script-summary-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: transparent;
+      border: none;
+      padding: 0;
+      min-height: 44px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .full-script-body {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .full-script-body[hidden] { display: none; }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .icon-sm { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* Responsive layout */
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .dialogue-line {
+        grid-template-columns: 1fr;
+        gap: 0.125rem;
+      }
+      .action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .action-group {
+        width: 100%;
+      }
+      .action-group .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Header -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">VOA Lesson 25</span>
+          <span class="dossier-meta">Watch Out! · Listening &amp; Speech Lab · Washington, D.C.</span>
+        </div>
+        <span class="dossier-meta" id="header-save-status">Session Ready</span>
+      </div>
+      <h1 class="title">“Watch Out!” Listening &amp; Speech Comprehension</h1>
+      <p class="standfirst">
+        Listen to short dialogue clips from Anna and Dan’s visit to Washington, D.C. memorials, then speak your answers aloud using voice recognition or type in the fallback field.
+      </p>
+    </header>
+
+    <!-- KPI Summary Strip -->
+    <section aria-label="Practice progress summary" class="kpi-grid">
+      <div class="figure-card">
+        <div class="kpi-label"><span class="index-num">01</span> Listening Progress</div>
+        <div class="value" id="kpi-progress">0 / 8</div>
+        <div class="kpi-sub" id="kpi-progress-sub">Start with Question 01 below</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpi-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="kpi-label"><span class="index-num">02</span> Comprehension Score</div>
+        <div class="value" id="kpi-score">0 pts</div>
+        <div class="kpi-sub" id="kpi-accuracy-sub">100 pts per direct answer · 50 pts partial</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="kpi-label"><span class="index-num">03</span> Catch Americana Symbols</div>
+        <div class="value" id="kpi-symbols">0 / 4</div>
+        <div class="symbol-strip" id="symbol-strip">
+          <span class="symbol-chip" data-symbol="liberty">Statue of Liberty · 20</span>
+          <span class="symbol-chip" data-symbol="sam">Uncle Sam · 40</span>
+          <span class="symbol-chip" data-symbol="flag">American Flag · 60</span>
+          <span class="symbol-chip" data-symbol="eagle">Bald Eagle · 100</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Asymmetric Tool Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Primary Studio -->
+      <section class="figure-card" aria-labelledby="active-question-title">
+        <div class="studio-header">
+          <div class="speaker-tags">
+            <span class="index-num" id="q-number-label">QUESTION 01 OF 08</span>
+            <span class="tag tag-gold" id="q-scene-tag">D.C. Memorials</span>
+            <span class="tag" id="q-speakers-tag">Anna</span>
+          </div>
+          <span class="tag tag-status-info" id="q-status-chip">Unanswered</span>
+        </div>
+
+        <!-- Audio Listening Deck -->
+        <div class="audio-deck">
+          <div class="audio-deck-top">
+            <div class="audio-controls-row">
+              <button type="button" class="btn btn-primary" id="btn-play-clip" onclick="togglePlayClip()">
+                <i data-lucide="play" class="icon-sm" aria-hidden="true"></i>
+                <span id="btn-play-label">Play Dialogue Clip</span>
+              </button>
+
+              <div class="speed-group" role="group" aria-label="Playback speed">
+                <button type="button" class="speed-btn" data-rate="0.75" aria-pressed="false" onclick="setPlaybackSpeed(0.75)">0.75×</button>
+                <button type="button" class="speed-btn" data-rate="1" aria-pressed="true" onclick="setPlaybackSpeed(1)">1.0×</button>
+                <button type="button" class="speed-btn" data-rate="1.15" aria-pressed="false" onclick="setPlaybackSpeed(1.15)">1.15×</button>
+              </div>
+            </div>
+
+            <span class="tag" id="active-engine-badge">Engine: Auto</span>
+          </div>
+
+          <!-- Live Waveform & Prosody Visualizer -->
+          <div class="viz-wrap">
+            <canvas id="audio-visualizer" width="600" height="64" aria-label="Audio waveform visualizer"></canvas>
+            <div class="viz-caption">
+              <span id="viz-status-left">Press Play Dialogue Clip or use the HTML5 player below</span>
+              <span id="viz-status-right">Ready</span>
+            </div>
+          </div>
+
+          <!-- Standard HTML5 <audio> Fallback Player (Procedural WAV Blob) -->
+          <div class="html5-audio-wrap">
+            <div class="html5-audio-label">
+              <span>Standard HTML5 Audio Player (Synthesized Speech-Prosody WAV)</span>
+              <span id="wav-duration-label">0.0s</span>
+            </div>
+            <audio id="fallback-audio-el" controls preload="metadata"></audio>
+          </div>
+
+          <!-- Dialogue Script Toggle -->
+          <div class="transcript-toggle-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-script" onclick="toggleClipScript()">
+              <i data-lucide="eye" class="icon-sm" aria-hidden="true"></i>
+              <span id="btn-toggle-script-label">Show Dialogue Excerpt</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-play-synth-test" onclick="playClipViaSynthOnly()">
+              <i data-lucide="waves" class="icon-sm" aria-hidden="true"></i>
+              <span>Play Web Audio Synth</span>
+            </button>
+          </div>
+
+          <div class="dialogue-box" id="clip-dialogue-box" hidden aria-live="polite"></div>
+        </div>
+
+        <!-- Question Prompt -->
+        <div class="question-block">
+          <div class="question-kicker" id="q-focus-kicker">Comprehension Check</div>
+          <h2 class="question-prompt" id="active-question-title">What does Anna want to learn more about?</h2>
+
+          <div style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-hint" onclick="toggleHint()">
+              <i data-lucide="lightbulb" class="icon-sm" aria-hidden="true"></i>
+              <span id="btn-hint-label">Show Listening Hint</span>
+            </button>
+          </div>
+          <div class="hint-box" id="question-hint-box" hidden></div>
+        </div>
+
+        <!-- Speech-to-Text + Text Fallback Answer Area -->
+        <div class="answer-section">
+          <div>
+            <div class="field-label">Voice Recognition Input</div>
+            <div class="stt-panel">
+              <button type="button" class="btn btn-mic" id="btn-mic-toggle" onclick="toggleSpeechRecognition()">
+                <i data-lucide="mic" class="icon-sm" aria-hidden="true"></i>
+                <span id="btn-mic-label">Speak Answer</span>
+              </button>
+              <div class="stt-status-text" id="stt-status-text">
+                <strong>Voice Recognition Ready:</strong> Click “Speak Answer” and say your response in English, or type directly below.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="answer-input" class="field-label">Recognized Transcript / Typed Answer</label>
+            <textarea
+              id="answer-input"
+              class="answer-textarea"
+              placeholder="Your spoken words will appear here automatically, or you can type your answer…"
+              oninput="handleAnswerDraftInput(this.value)"
+            ></textarea>
+          </div>
+
+          <div class="action-row">
+            <div class="action-group">
+              <button type="button" class="btn btn-primary" id="btn-check-answer" onclick="checkCurrentAnswer()">
+                <i data-lucide="check-circle-2" class="icon-sm" aria-hidden="true"></i>
+                <span>Check Answer</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-clear-answer" onclick="clearCurrentAnswer()">
+                <i data-lucide="eraser" class="icon-sm" aria-hidden="true"></i>
+                <span>Clear</span>
+              </button>
+            </div>
+
+            <div class="action-group">
+              <button type="button" class="btn btn-secondary" id="btn-prev-q" onclick="goToPrevQuestion()">
+                <i data-lucide="arrow-left" class="icon-sm" aria-hidden="true"></i>
+                <span>Previous</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-next-q" onclick="goToNextQuestion()">
+                <span>Next Question</span>
+                <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Evaluation Feedback -->
+          <div class="feedback-card" id="feedback-card" hidden aria-live="polite">
+            <div class="feedback-title" id="feedback-title"></div>
+            <div id="feedback-detail"></div>
+            <div class="feedback-model" id="feedback-model"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Index, Audio Settings, Vocab -->
+      <aside class="sidebar-stack" aria-label="Question navigation and audio diagnostics">
+        <!-- Question Navigator -->
+        <div class="figure-card">
+          <h2 class="section-heading">Dialogue Questions</h2>
+          <p class="section-sub">Select any scene from Lesson 25 to listen and respond.</p>
+          <ul class="q-index-list" id="question-index-list"></ul>
+        </div>
+
+        <!-- Audio Engine & Browser Compatibility -->
+        <div class="aside-box">
+          <h2 class="section-heading">Audio &amp; Voice Controls</h2>
+          <p class="section-sub">Multi-tier audio ensures playback works across Chrome, Chromium, Safari, and mobile browsers.</p>
+
+          <div class="control-group">
+            <label for="audio-mode-select" class="field-label">Playback Engine Mode</label>
+            <select id="audio-mode-select" class="select-input" onchange="changeAudioMode(this.value)">
+              <option value="auto">Auto (Native TTS → HTML5 WAV + Web Audio)</option>
+              <option value="tts">Prefer Native Browser TTS</option>
+              <option value="hybrid">HTML5 WAV + Web Audio Synthesizer</option>
+            </select>
+          </div>
+
+          <ul class="diag-list" aria-label="Browser audio and speech capabilities">
+            <li class="diag-item">
+              <span class="diag-key">Native TTS Voices</span>
+              <span class="diag-val" id="diag-tts">Checking…</span>
+            </li>
+            <li class="diag-item">
+              <span class="diag-key">HTML5 + Web Audio</span>
+              <span class="diag-val" id="diag-webaudio">Checking…</span>
+            </li>
+            <li class="diag-item">
+              <span class="diag-key">Speech-to-Text</span>
+              <span class="diag-val" id="diag-stt">Checking…</span>
+            </li>
+          </ul>
+
+          <div class="action-group" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportProgressReport()">
+              <i data-lucide="download" class="icon-sm" aria-hidden="true"></i>
+              <span>Export Summary</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-progress" onclick="resetAllProgress(this)">
+              <i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i>
+              <span>Reset Progress</span>
+            </button>
+          </div>
+          <div id="sidebar-action-msg" class="kpi-sub" aria-live="polite"></div>
+        </div>
+
+        <!-- Key Vocabulary Quick Listen -->
+        <div class="figure-card">
+          <h2 class="section-heading">Key Words &amp; Phrases</h2>
+          <p class="section-sub">Tap any highlighted term from Lesson 25 to hear its pronunciation.</p>
+          <div class="vocab-grid" id="vocab-grid"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Full Lesson 25 Script Reference (Collapsible) -->
+    <section class="figure-card full-script-card" aria-label="Full lesson dialogue reference">
+      <button type="button" class="script-summary-btn" id="btn-full-script" aria-expanded="false" onclick="toggleFullScript()">
+        <span>
+          <span class="index-num">REFERENCE</span>
+          <strong style="margin-left: var(--space-sm); font-family: var(--font-headline); font-size: var(--subhead-size);">
+            Full Lesson 25 Dialogue Script (“Watch Out!”)
+          </strong>
+        </span>
+        <span class="tag" id="full-script-toggle-tag">Expand Script</span>
+      </button>
+      <div class="full-script-body" id="full-script-body" hidden></div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Source: VOA Learning English — Lesson 25: “Watch Out!” (Washington, D.C. Monuments &amp; Catch Americana)</span>
+      <span>Audio engines: Web Speech API · HTML5 PCM WAV Blob · Web Audio Formant Synthesizer</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       1. GROUNDED LESSON 25 DATA (All strings in backtick template literals)
+       ========================================================================= */
+    var LESSON_QUESTIONS = [
+      {
+        id: `q1`,
+        indexLabel: `01`,
+        title: `Washington, D.C. Presidents`,
+        scene: `D.C. Memorials`,
+        speakers: `Anna`,
+        symbolReward: null,
+        lines: [
+          { speaker: `Anna`, text: `Today I am visiting the ones built in memory of our Presidents: Washington, Jefferson, Lincoln and Roosevelt.` },
+          { speaker: `Anna`, text: `I want to learn more about them.` }
+        ],
+        question: `What does Anna want to learn more about?`,
+        hint: `Listen to Anna's second sentence: "I want to learn more about them." Who are "them"?`,
+        modelAnswer: `She wants to learn more about U.S. presidents (Washington, Jefferson, Lincoln, and Roosevelt).`,
+        requiredGroups: [
+          [`president`, `presidents`, `washington`, `jefferson`, `lincoln`, `roosevelt`, `monument`, `monuments`, `memorial`, `memorials`]
+        ],
+        partialGroups: []
+      },
+      {
+        id: `q2`,
+        indexLabel: `02`,
+        title: `Watch Out! Advice to Dan`,
+        scene: `Street Encounter`,
+        speakers: `Anna & Dan`,
+        symbolReward: null,
+        lines: [
+          { speaker: `Anna`, text: `Hey! Watch out!` },
+          { speaker: `Dan`, text: `Sorry! I didn't see you.` },
+          { speaker: `Anna`, text: `You were not looking. You should be more careful.` }
+        ],
+        question: `What does Anna tell Dan he should do?`,
+        hint: `Anna uses the word "should" right after saying Dan was not looking.`,
+        modelAnswer: `Anna tells Dan that he should be more careful.`,
+        requiredGroups: [
+          [`careful`, `more careful`, `be more careful`, `watch out`, `look`, `looking`]
+        ],
+        partialGroups: []
+      },
+      {
+        id: `q3`,
+        indexLabel: `03`,
+        title: `What Kind of Game?`,
+        scene: `Phone Game`,
+        speakers: `Anna & Dan`,
+        symbolReward: null,
+        lines: [
+          { speaker: `Dan`, text: `You have to find things that aren't really there.` },
+          { speaker: `Anna`, text: `How can you find things that aren't really there?` },
+          { speaker: `Dan`, text: `They're in your phone. See?` },
+          { speaker: `Anna`, text: `I see. It's like a scavenger hunt.` },
+          { speaker: `Dan`, text: `That's right!` }
+        ],
+        question: `What kind of game does Anna compare Dan's phone game to?`,
+        hint: `Listen to Anna's comparison: "It's like a..."`,
+        modelAnswer: `She says it is like a scavenger hunt.`,
+        requiredGroups: [
+          [`scavenger hunt`, `scavenger`, `hunt`]
+        ],
+        partialGroups: [
+          [`find things`, `phone`]
+        ]
+      },
+      {
+        id: `q4`,
+        indexLabel: `04`,
+        title: `Rewards for Symbols`,
+        scene: `Game Rules`,
+        speakers: `Dan`,
+        symbolReward: `liberty`,
+        lines: [
+          { speaker: `Anna`, text: `I don't have time for games. I want to learn about U.S. presidents.` },
+          { speaker: `Dan`, text: `Then you should play this game! When you find an American symbol, you win points and a Fun Fact about a U.S. President.` },
+          { speaker: `Anna`, text: `I have time for this game!` }
+        ],
+        question: `What two things do you win when you find an American symbol?`,
+        hint: `Dan names a game score and a piece of information about a U.S. President.`,
+        modelAnswer: `You win points and a Fun Fact about a U.S. President.`,
+        requiredGroups: [
+          [`point`, `points`],
+          [`fun fact`, `fact`, `facts`]
+        ],
+        partialGroups: []
+      },
+      {
+        id: `q5`,
+        indexLabel: `05`,
+        title: `Symbols Dan Caught`,
+        scene: `40-Point Symbol`,
+        speakers: `Dan`,
+        symbolReward: `sam`,
+        lines: [
+          { speaker: `Dan`, text: `Here are the symbols that I caught: the Statue of Liberty for 20 points, Uncle Sam for 40 points and the American flag for 60 points.` }
+        ],
+        question: `Which American symbol did Dan catch for 40 points?`,
+        hint: `Dan lists three symbols in order: 20 points, 40 points, and 60 points.`,
+        modelAnswer: `Uncle Sam (worth 40 points).`,
+        requiredGroups: [
+          [`uncle sam`, `sam`]
+        ],
+        partialGroups: []
+      },
+      {
+        id: `q6`,
+        indexLabel: `06`,
+        title: `Looking for the Bald Eagle`,
+        scene: `100-Point Clue`,
+        speakers: `Anna & Dan`,
+        symbolReward: `eagle`,
+        lines: [
+          { speaker: `Anna`, text: `What symbol are you looking for now?` },
+          { speaker: `Dan`, text: `I am looking for the bald eagle. That is 100 points! It should be near the Washington Monument.` }
+        ],
+        question: `Where should the 100-point bald eagle symbol be located?`,
+        hint: `Dan says it should be near one of the famous Washington, D.C. monuments.`,
+        modelAnswer: `It should be near the Washington Monument.`,
+        requiredGroups: [
+          [`washington monument`, `washington`, `monument`]
+        ],
+        partialGroups: []
+      },
+      {
+        id: `q7`,
+        indexLabel: `07`,
+        title: `The Name of the App`,
+        scene: `App Recommendation`,
+        speakers: `Anna & Dan`,
+        symbolReward: null,
+        lines: [
+          { speaker: `Anna`, text: `This game is awesome.` },
+          { speaker: `Dan`, text: `You ought to buy the app right now. It's called "Catch Americana."` },
+          { speaker: `Anna`, text: `Got it. Catch Americana.` }
+        ],
+        question: `What is the name of the game app Dan recommends?`,
+        hint: `Listen carefully to the two-word title Dan and Anna both repeat.`,
+        modelAnswer: `Catch Americana.`,
+        requiredGroups: [
+          [`catch americana`, `americana`]
+        ],
+        partialGroups: [
+          [`catch`]
+        ]
+      },
+      {
+        id: `q8`,
+        indexLabel: `08`,
+        title: `Jefferson Fun Fact`,
+        scene: `Jefferson Memorial`,
+        speakers: `Anna & Voice`,
+        symbolReward: `flag`,
+        lines: [
+          { speaker: `Anna`, text: `This is the Jefferson Memorial. I know that Thomas Jefferson signed the Declaration of Independence! Now, where is that symbol?` },
+          { speaker: `Anna`, text: `Here it is! My first one. It's an American flag! I won 60 points!` },
+          { speaker: `Voice`, text: `In his lifetime, Thomas Jefferson wrote about 19,000 letters!` }
+        ],
+        question: `According to the Fun Fact Voice, about how many letters did Thomas Jefferson write in his lifetime?`,
+        hint: `Listen to the large number spoken by the Voice at the end of the clip.`,
+        modelAnswer: `About 19,000 letters.`,
+        requiredGroups: [
+          [`19000`, `19,000`, `19 thousand`, `nineteen thousand`]
+        ],
+        partialGroups: [
+          [`letter`, `letters`]
+        ]
+      }
+    ];
+
+    var FULL_DIALOGUE = [
+      { speaker: `Anna`, text: `Hello from Washington, DC! This city has many monuments and memorials.` },
+      { speaker: `Anna`, text: `Today I am visiting the ones built in memory of our Presidents: Washington, Jefferson, Lincoln and Roosevelt.` },
+      { speaker: `Anna`, text: `I want to learn more about them.` },
+      { speaker: `Anna`, text: `Hey! Watch out!` },
+      { speaker: `Dan`, text: `Sorry! I didn't see you.` },
+      { speaker: `Anna`, text: `You were not looking. You should be more careful.` },
+      { speaker: `Dan`, text: `I know I should be more careful. But this game is really fun.` },
+      { speaker: `Anna`, text: `What kind of game?` },
+      { speaker: `Dan`, text: `You have to find things that aren't really there.` },
+      { speaker: `Anna`, text: `How can you find things that aren't really there?` },
+      { speaker: `Dan`, text: `They're in your phone. See?` },
+      { speaker: `Anna`, text: `I see. It's like a scavenger hunt.` },
+      { speaker: `Dan`, text: `That's right!` },
+      { speaker: `Anna`, text: `I don't have time for games. I want to learn about U.S. presidents.` },
+      { speaker: `Dan`, text: `Then you should play this game! When you find an American symbol, you win points and a Fun Fact about a U.S. President.` },
+      { speaker: `Anna`, text: `I have time for this game!` },
+      { speaker: `Dan`, text: `Here are the symbols that I caught: the Statue of Liberty for 20 points, Uncle Sam for 40 points and the American flag for 60 points.` },
+      { speaker: `Anna`, text: `What symbol are you looking for now?` },
+      { speaker: `Dan`, text: `I am looking for the bald eagle. That is 100 points! It should be near the Washington Monument.` },
+      { speaker: `Anna`, text: `This game is awesome.` },
+      { speaker: `Dan`, text: `You ought to buy the app right now. It's called "Catch Americana."` },
+      { speaker: `Anna`, text: `Got it. Catch Americana.` },
+      { speaker: `Anna`, text: `Thanks! Good luck!` },
+      { speaker: `Dan`, text: `Good luck to you too!` },
+      { speaker: `Anna`, text: `This is the Jefferson Memorial. I know that Thomas Jefferson signed the Declaration of Independence! Now, where is that symbol?` },
+      { speaker: `Anna`, text: `Here it is! My first one. It's an American flag! I won 60 points!` },
+      { speaker: `Anna`, text: `An American flag works well for Thomas Jefferson. I see lots of American flags on Independence Day!` },
+      { speaker: `Anna`, text: `Where is my Jefferson Fun Fact?` },
+      { speaker: `Voice`, text: `In his lifetime, Thomas Jefferson wrote about 19,000 letters!` },
+      { speaker: `Anna`, text: `I did not know that. Where is the next symbol?` }
+    ];
+
+    var VOCAB_ITEMS = [
+      `Watch out!`,
+      `be more careful`,
+      `scavenger hunt`,
+      `symbol`,
+      `Statue of Liberty`,
+      `Uncle Sam`,
+      `bald eagle`,
+      `Catch Americana`,
+      `Declaration of Independence`,
+      `Independence Day`
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    var appState = {
+      currentIndex: 0,
+      playbackRate: 1,
+      audioMode: `auto`,
+      showScript: false,
+      answers: {},
+      evaluations: {},
+      unlockedSymbols: []
+    };
+
+    var runtime = {
+      isPlaying: false,
+      playToken: 0,
+      currentWavUrl: null,
+      audioCtx: null,
+      synthNodes: [],
+      synthTimers: [],
+      ttsWatchdog: null,
+      vizAnimId: null,
+      vizPhase: 0,
+      vizActiveLevel: 0,
+      isListeningMic: false,
+      recognition: null,
+      micStream: null,
+      micAnalyser: null,
+      micDataArray: null,
+      ttsVoices: [],
+      hasSpeechRecognition: false
+    };
+
+    function getColorToken(name, fallback) {
+      var val = getComputedStyle(document.documentElement).getPropertyValue(name);
+      return (val && val.trim()) ? val.trim() : fallback;
+    }
+
+    async function loadSavedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.currentIndex === `number` && saved.currentIndex >= 0 && saved.currentIndex < LESSON_QUESTIONS.length) {
+              appState.currentIndex = saved.currentIndex;
+            }
+            if (typeof saved.playbackRate === `number`) {
+              appState.playbackRate = saved.playbackRate;
+            }
+            if (typeof saved.audioMode === `string`) {
+              appState.audioMode = saved.audioMode;
+            }
+            if (typeof saved.showScript === `boolean`) {
+              appState.showScript = saved.showScript;
+            }
+            if (saved.answers && typeof saved.answers === `object`) {
+              appState.answers = saved.answers;
+            }
+            if (saved.evaluations && typeof saved.evaluations === `object`) {
+              appState.evaluations = saved.evaluations;
+            }
+            if (Array.isArray(saved.unlockedSymbols)) {
+              appState.unlockedSymbols = saved.unlockedSymbols;
+            }
+            setSaveStatus(`Restored saved session`);
+          }
+        } catch (err) {
+          setSaveStatus(`Session ready`);
+        }
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            currentIndex: appState.currentIndex,
+            playbackRate: appState.playbackRate,
+            audioMode: appState.audioMode,
+            showScript: appState.showScript,
+            answers: appState.answers,
+            evaluations: appState.evaluations,
+            unlockedSymbols: appState.unlockedSymbols
+          });
+          setSaveStatus(`Progress saved`);
+        } catch (err) {
+          setSaveStatus(`Save unavailable`);
+        }
+      }
+    }
+
+    function setSaveStatus(text) {
+      var el = document.getElementById(`header-save-status`);
+      if (el) el.textContent = text;
+    }
+
+    /* =========================================================================
+       3. MULTI-TIER AUDIO ENGINE (TTS + HTML5 WAV Blob + Web Audio Synth)
+       ========================================================================= */
+    function ensureAudioContext() {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!runtime.audioCtx) {
+        runtime.audioCtx = new AudioCtx();
+      }
+      if (runtime.audioCtx.state === `suspended`) {
+        runtime.audioCtx.resume().catch(function() {});
+      }
+      return runtime.audioCtx;
+    }
+
+    function playUiChime(kind) {
+      var ctx = ensureAudioContext();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      var notes = [523.25, 659.25];
+      if (kind === `correct`) notes = [523.25, 659.25, 783.99];
+      else if (kind === `partial`) notes = [440, 523.25];
+      else if (kind === `wrong`) notes = [329.63, 293.66];
+      else if (kind === `mic-start`) notes = [440, 587.33];
+      else if (kind === `mic-stop`) notes = [587.33, 440];
+
+      notes.forEach(function(freq, idx) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = `triangle`;
+        osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.075);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.075 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.075 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.075);
+        osc.stop(now + idx * 0.075 + 0.24);
+      });
+    }
+
+    function getSpeakerPitch(speaker) {
+      if (speaker === `Anna`) return 208;
+      if (speaker === `Dan`) return 126;
+      return 158;
+    }
+
+    function buildSpeechEvents(lines, rate) {
+      var events = [];
+      var cursor = 0.06;
+      var safeRate = rate || 1;
+
+      lines.forEach(function(line, lineIdx) {
+        var basePitch = getSpeakerPitch(line.speaker);
+        var words = line.text.trim().split(/\s+/);
+        var lineStart = cursor;
+
+        words.forEach(function(word, wIdx) {
+          var clean = word.replace(/[^a-zA-Z0-9]/g, ``);
+          var syllables = Math.max(1, Math.min(4, Math.ceil(clean.length / 3.4)));
+          var dur = (0.11 + syllables * 0.068) / safeRate;
+          var isQuestion = word.indexOf(`?`) !== -1;
+          var isExclaim = word.indexOf(`!`) !== -1;
+          var hasFricative = /[sfhz]/i.test(clean);
+          var contour = 1 + 0.08 * Math.sin((wIdx / Math.max(1, words.length - 1)) * Math.PI);
+          if (isQuestion) contour += 0.22;
+          if (isExclaim) contour += 0.14;
+
+          events.push({
+            lineIdx: lineIdx,
+            speaker: line.speaker,
+            word: word,
+            start: cursor,
+            dur: dur,
+            freq: basePitch * contour,
+            fricative: hasFricative,
+            vowels: syllables
+          });
+
+          cursor += dur + (0.045 / safeRate);
+          if (/[.,!?]$/.test(word)) {
+            cursor += (0.14 / safeRate);
+          }
+        });
+
+        events.push({
+          lineIdx: lineIdx,
+          isLineMarker: true,
+          start: lineStart,
+          end: cursor
+        });
+
+        cursor += (0.22 / safeRate);
+      });
+
+      return { events: events, totalDuration: cursor + 0.08 };
+    }
+
+    /* Synthesize a genuine 16-bit PCM RIFF/WAVE Blob for standard HTML5 <audio> playback */
+    function generateDialogueWavBlob(lines, rate) {
+      var sampleRate = 22050;
+      var plan = buildSpeechEvents(lines, rate);
+      var totalSamples = Math.max(sampleRate * 0.5, Math.ceil(plan.totalDuration * sampleRate));
+      var pcm = new Float32Array(totalSamples);
+
+      plan.events.forEach(function(ev) {
+        if (ev.isLineMarker) return;
+        var startIdx = Math.floor(ev.start * sampleRate);
+        var len = Math.floor(ev.dur * sampleRate);
+        var f0 = ev.freq;
+
+        for (var i = 0; i < len && (startIdx + i) < totalSamples; i++) {
+          var t = i / sampleRate;
+          var norm = i / Math.max(1, len);
+          /* Smooth syllable modulation so multi-syllable words sound cadenced */
+          var syllEnv = 0.55 + 0.45 * Math.sin(norm * Math.PI * ev.vowels);
+          var win = Math.sin(norm * Math.PI);
+          var env = win * syllEnv * 0.28;
+
+          /* Warm vowel-like harmonic stack (glottal pulse approximation) */
+          var ph = 2 * Math.PI * (f0 * (1 + 0.04 * Math.sin(norm * Math.PI))) * t;
+          var sig = Math.sin(ph) * 0.62 + Math.sin(ph * 2) * 0.26 + Math.sin(ph * 3) * 0.12;
+          if (ev.fricative && norm > 0.65) {
+            sig = sig * 0.6 + ((Math.random() * 2 - 1) * 0.08);
+          }
+          pcm[startIdx + i] += sig * env;
+        }
+      });
+
+      /* Encode RIFF/WAVE 16-bit mono PCM */
+      var buffer = new ArrayBuffer(44 + totalSamples * 2);
+      var view = new DataView(buffer);
+
+      function writeAscii(offset, str) {
+        for (var i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      }
+
+      writeAscii(0, `RIFF`);
+      view.setUint32(4, 36 + totalSamples * 2, true);
+      writeAscii(8, `WAVE`);
+      writeAscii(12, `fmt `);
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeAscii(36, `data`);
+      view.setUint32(40, totalSamples * 2, true);
+
+      for (var s = 0; s < totalSamples; s++) {
+        var clamped = Math.max(-0.95, Math.min(0.95, pcm[s]));
+        view.setInt16(44 + s * 2, Math.floor(clamped * 32767), true);
+      }
+
+      return {
+        blob: new Blob([buffer], { type: `audio/wav` }),
+        duration: plan.totalDuration
+      };
+    }
+
+    function refreshFallbackHtml5Audio() {
+      var q = LESSON_QUESTIONS[appState.currentIndex];
+      var audioEl = document.getElementById(`fallback-audio-el`);
+      var durEl = document.getElementById(`wav-duration-label`);
+      if (!q || !audioEl) return;
+
+      if (runtime.currentWavUrl) {
+        URL.revokeObjectURL(runtime.currentWavUrl);
+        runtime.currentWavUrl = null;
+      }
+
+      try {
+        var generated = generateDialogueWavBlob(q.lines, appState.playbackRate);
+        runtime.currentWavUrl = URL.createObjectURL(generated.blob);
+        audioEl.src = runtime.currentWavUrl;
+        if (durEl) durEl.textContent = generated.duration.toFixed(1) + `s WAV`;
+      } catch (err) {
+        if (durEl) durEl.textContent = `Synth mode`;
+      }
+    }
+
+    function stopAllAudioPlayback() {
+      runtime.playToken += 1;
+      runtime.isPlaying = false;
+      runtime.vizActiveLevel = 0;
+
+      if (runtime.ttsWatchdog) {
+        clearTimeout(runtime.ttsWatchdog);
+        runtime.ttsWatchdog = null;
+      }
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      runtime.synthTimers.forEach(function(id) { clearTimeout(id); });
+      runtime.synthTimers = [];
+
+      runtime.synthNodes.forEach(function(node) {
+        try { node.stop(); } catch (e) {}
+        try { node.disconnect(); } catch (e) {}
+      });
+      runtime.synthNodes = [];
+
+      var audioEl = document.getElementById(`fallback-audio-el`);
+      if (audioEl && !audioEl.paused) {
+        try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
+      }
+
+      highlightSpeakingLine(-1);
+      updatePlayButtonUi(false);
+      setVizStatus(null, `Ready`);
+    }
+
+    function updatePlayButtonUi(isPlaying) {
+      var btn = document.getElementById(`btn-play-clip`);
+      var label = document.getElementById(`btn-play-label`);
+      if (label) label.textContent = isPlaying ? `Stop Playback` : `Play Dialogue Clip`;
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, isPlaying ? `true` : `false`);
+      }
+    }
+
+    function setVizStatus(leftText, rightText) {
+      var leftEl = document.getElementById(`viz-status-left`);
+      var rightEl = document.getElementById(`viz-status-right`);
+      if (leftEl && leftText !== null) leftEl.textContent = leftText;
+      if (rightEl && rightText !== null) rightEl.textContent = rightText;
+    }
+
+    function highlightSpeakingLine(lineIdx) {
+      var box = document.getElementById(`clip-dialogue-box`);
+      if (!box) return;
+      var rows = box.querySelectorAll(`.dialogue-line`);
+      rows.forEach(function(row, idx) {
+        if (idx === lineIdx) row.classList.add(`speaking`);
+        else row.classList.remove(`speaking`);
+      });
+    }
+
+    function togglePlayClip() {
+      if (runtime.isPlaying) {
+        stopAllAudioPlayback();
+        return;
+      }
+      var q = LESSON_QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      playDialogueLines(q.lines, appState.audioMode);
+    }
+
+    function playClipViaSynthOnly() {
+      stopAllAudioPlayback();
+      var q = LESSON_QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      playDialogueLines(q.lines, `hybrid`);
+    }
+
+    function speakSinglePhrase(phrase) {
+      stopAllAudioPlayback();
+      playDialogueLines([{ speaker: `Anna`, text: phrase }], appState.audioMode);
+    }
+
+    function pickEnglishVoice(speaker) {
+      var voices = runtime.ttsVoices || [];
+      if (!voices.length && window.speechSynthesis) {
+        voices = window.speechSynthesis.getVoices() || [];
+        runtime.ttsVoices = voices;
+      }
+      var enVoices = voices.filter(function(v) {
+        return v.lang && v.lang.toLowerCase().indexOf(`en`) === 0;
+      });
+      var pool = enVoices.length ? enVoices : voices;
+      if (!pool.length) return null;
+
+      if (speaker === `Dan`) {
+        var male = pool.find(function(v) { return /david|daniel|alex|mark|guy|male|matthew/i.test(v.name); });
+        return male || pool[Math.min(1, pool.length - 1)];
+      }
+      if (speaker === `Voice`) {
+        var announcer = pool.find(function(v) { return /google us|aria|jenny|alex|daniel/i.test(v.name); });
+        return announcer || pool[0];
+      }
+      var female = pool.find(function(v) { return /samantha|zira|karen|victoria|ava|aria|female|google us/i.test(v.name); });
+      return female || pool[0];
+    }
+
+    function playDialogueLines(lines, mode) {
+      stopAllAudioPlayback();
+      var token = runtime.playToken;
+      runtime.isPlaying = true;
+      updatePlayButtonUi(true);
+
+      var hasTts = Boolean(window.speechSynthesis && typeof SpeechSynthesisUtterance !== `undefined`);
+      var voicesReady = runtime.ttsVoices && runtime.ttsVoices.length > 0;
+      if (hasTts && !voicesReady) {
+        runtime.ttsVoices = window.speechSynthesis.getVoices() || [];
+        voicesReady = runtime.ttsVoices.length > 0;
+      }
+
+      var shouldUseTts = (mode === `tts` && hasTts) || (mode === `auto` && hasTts && voicesReady);
+
+      if (shouldUseTts) {
+        playViaWebSpeechTts(lines, token, mode);
+      } else {
+        playViaWebAudioAndHtml5Fallback(lines, token);
+      }
+    }
+
+    function playViaWebSpeechTts(lines, token, mode) {
+      setVizStatus(`Playing via Native Browser TTS`, `Rate ${appState.playbackRate}×`);
+      updateEngineBadge(`Native TTS`);
+      var idx = 0;
+
+      function speakNext() {
+        if (token !== runtime.playToken) return;
+        if (idx >= lines.length) {
+          stopAllAudioPlayback();
+          return;
+        }
+
+        var item = lines[idx];
+        highlightSpeakingLine(idx);
+        setVizStatus(`Speaking: ${item.speaker}`, `Line ${idx + 1} / ${lines.length}`);
+
+        var utter = new SpeechSynthesisUtterance(item.text);
+        utter.lang = `en-US`;
+        utter.rate = appState.playbackRate;
+        utter.pitch = item.speaker === `Anna` ? 1.08 : (item.speaker === `Dan` ? 0.92 : 1.0);
+        var voice = pickEnglishVoice(item.speaker);
+        if (voice) utter.voice = voice;
+
+        var started = false;
+        runtime.vizActiveLevel = 0.65;
+
+        if (runtime.ttsWatchdog) clearTimeout(runtime.ttsWatchdog);
+        runtime.ttsWatchdog = setTimeout(function() {
+          if (!started && token === runtime.playToken) {
+            /* Browser TTS stalled (common in sandboxed Chromium without speech daemon): fall back cleanly */
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            playViaWebAudioAndHtml5Fallback(lines.slice(idx), token);
+          }
+        }, 750);
+
+        utter.onstart = function() {
+          started = true;
+          if (runtime.ttsWatchdog) {
+            clearTimeout(runtime.ttsWatchdog);
+            runtime.ttsWatchdog = null;
+          }
+        };
+
+        utter.onend = function() {
+          if (token !== runtime.playToken) return;
+          idx += 1;
+          speakNext();
+        };
+
+        utter.onerror = function() {
+          if (token !== runtime.playToken) return;
+          if (mode === `auto` || !started) {
+            playViaWebAudioAndHtml5Fallback(lines.slice(idx), token);
+          } else {
+            stopAllAudioPlayback();
+          }
+        };
+
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          playViaWebAudioAndHtml5Fallback(lines.slice(idx), token);
+        }
+      }
+
+      speakNext();
+    }
+
+    function playViaWebAudioAndHtml5Fallback(lines, token) {
+      var ctx = ensureAudioContext();
+      var audioEl = document.getElementById(`fallback-audio-el`);
+      updateEngineBadge(`HTML5 + Web Audio Synth`);
+
+      /* If playing full current question lines and HTML5 audio element is ready, play it too or drive via Web Audio formant synth */
+      if (ctx) {
+        var plan = buildSpeechEvents(lines, appState.playbackRate);
+        var baseTime = ctx.currentTime + 0.04;
+        setVizStatus(`Playing via Web Audio Formant Synth (TTS Fallback)`, `Rate ${appState.playbackRate}×`);
+
+        plan.events.forEach(function(ev) {
+          if (ev.isLineMarker) {
+            var tId = setTimeout(function() {
+              if (token !== runtime.playToken) return;
+              highlightSpeakingLine(ev.lineIdx);
+              var lineObj = lines[ev.lineIdx];
+              if (lineObj) {
+                setVizStatus(`Cadence Synth: ${lineObj.speaker}`, `Line ${ev.lineIdx + 1} / ${lines.length}`);
+              }
+            }, Math.max(0, ev.start * 1000));
+            runtime.synthTimers.push(tId);
+            return;
+          }
+
+          var osc = ctx.createOscillator();
+          var formant = ctx.createBiquadFilter();
+          var gain = ctx.createGain();
+
+          osc.type = `sawtooth`;
+          osc.frequency.setValueAtTime(ev.freq, baseTime + ev.start);
+          osc.frequency.linearRampToValueAtTime(ev.freq * 1.04, baseTime + ev.start + ev.dur * 0.5);
+
+          formant.type = `bandpass`;
+          formant.frequency.setValueAtTime(ev.speaker === `Anna` ? 780 : 540, baseTime + ev.start);
+          formant.Q.setValueAtTime(2.6, baseTime + ev.start);
+
+          gain.gain.setValueAtTime(0.0001, baseTime + ev.start);
+          gain.gain.exponentialRampToValueAtTime(0.14, baseTime + ev.start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, baseTime + ev.start + ev.dur);
+
+          osc.connect(formant);
+          formant.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(baseTime + ev.start);
+          osc.stop(baseTime + ev.start + ev.dur + 0.02);
+          runtime.synthNodes.push(osc);
+        });
+
+        runtime.vizActiveLevel = 0.7;
+
+        var endTimer = setTimeout(function() {
+          if (token === runtime.playToken) {
+            stopAllAudioPlayback();
+          }
+        }, Math.ceil(plan.totalDuration * 1000) + 120);
+        runtime.synthTimers.push(endTimer);
+        return;
+      }
+
+      /* Pure HTML5 <audio> fallback if AudioContext is unavailable */
+      if (audioEl && audioEl.src) {
+        setVizStatus(`Playing via HTML5 Audio Element`, `WAV Fallback`);
+        runtime.vizActiveLevel = 0.6;
+        audioEl.playbackRate = appState.playbackRate;
+        audioEl.onended = function() {
+          if (token === runtime.playToken) stopAllAudioPlayback();
+        };
+        audioEl.play().catch(function() {
+          setVizStatus(`Click play inside the HTML5 audio bar above`, `Gesture required`);
+          runtime.isPlaying = false;
+          updatePlayButtonUi(false);
+        });
+      } else {
+        setVizStatus(`No audio device available — reveal script to read`, `Text Mode`);
+        runtime.isPlaying = false;
+        updatePlayButtonUi(false);
+      }
+    }
+
+    function updateEngineBadge(text) {
+      var badge = document.getElementById(`active-engine-badge`);
+      if (badge) badge.textContent = `Engine: ` + text;
+    }
+
+    /* =========================================================================
+       4. LIVE WAVEFORM VISUALIZER
+       ========================================================================= */
+    function startVisualizerLoop() {
+      var canvas = document.getElementById(`audio-visualizer`);
+      if (!canvas) return;
+      var ctx2d = canvas.getContext(`2d`);
+      if (!ctx2d) return;
+
+      cancelAnimationFrame(runtime.vizAnimId);
+
+      function renderFrame() {
+        var rectWidth = canvas.clientWidth || 600;
+        var rectHeight = canvas.clientHeight || 64;
+        if (canvas.width !== rectWidth || canvas.height !== rectHeight) {
+          canvas.width = rectWidth;
+          canvas.height = rectHeight;
+        }
+
+        var w = canvas.width;
+        var h = canvas.height;
+        ctx2d.clearRect(0, 0, w, h);
+
+        var barColor = runtime.isListeningMic
+          ? getColorToken(`--error`, `#b42318`)
+          : (runtime.isPlaying ? getColorToken(`--secondary`, `#1f4e5f`) : getColorToken(`--data-context`, `#c4bfb2`));
+        var centerLineColor = getColorToken(`--outline-variant`, `#dedad0`);
+
+        ctx2d.strokeStyle = centerLineColor;
+        ctx2d.lineWidth = 1;
+        ctx2d.beginPath();
+        ctx2d.moveTo(0, h / 2);
+        ctx2d.lineTo(w, h / 2);
+        ctx2d.stroke();
+
+        var bars = Math.max(24, Math.floor(w / 10));
+        var barW = Math.max(3, Math.floor((w / bars) * 0.55));
+        var step = w / bars;
+        runtime.vizPhase += 0.14;
+
+        var micLevel = 0;
+        if (runtime.isListeningMic && runtime.micAnalyser && runtime.micDataArray) {
+          runtime.micAnalyser.getByteFrequencyData(runtime.micDataArray);
+          var sum = 0;
+          for (var m = 0; m < runtime.micDataArray.length; m++) sum += runtime.micDataArray[m];
+          micLevel = (sum / runtime.micDataArray.length) / 140;
+        }
+
+        ctx2d.fillStyle = barColor;
+        for (var i = 0; i < bars; i++) {
+          var amp = 0.08;
+          if (runtime.isListeningMic) {
+            var dynamicMic = Math.max(0.22, micLevel);
+            amp = dynamicMic * (0.35 + 0.65 * Math.abs(Math.sin(runtime.vizPhase + i * 0.35)));
+          } else if (runtime.isPlaying) {
+            amp = runtime.vizActiveLevel * (0.28 + 0.72 * Math.abs(Math.sin(runtime.vizPhase * 1.15 + i * 0.42)));
+          }
+          var barH = Math.max(4, Math.min(h - 8, amp * (h - 10)));
+          var x = i * step + (step - barW) / 2;
+          var y = (h - barH) / 2;
+          ctx2d.fillRect(x, y, barW, barH);
+        }
+
+        runtime.vizAnimId = requestAnimationFrame(renderFrame);
+      }
+
+      renderFrame();
+    }
+
+    /* =========================================================================
+       5. SPEECH-TO-TEXT VOICE RECOGNITION + TEXT FALLBACK
+       ========================================================================= */
+    function initSpeechRecognitionSupport() {
+      var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      runtime.hasSpeechRecognition = Boolean(SpeechRec);
+
+      var diagStt = document.getElementById(`diag-stt`);
+      var btnMic = document.getElementById(`btn-mic-toggle`);
+      var statusEl = document.getElementById(`stt-status-text`);
+
+      if (!SpeechRec) {
+        if (diagStt) {
+          diagStt.textContent = `Fallback (Text Input)`;
+          diagStt.className = `diag-val warn`;
+        }
+        if (btnMic) {
+          btnMic.disabled = true;
+          btnMic.title = `Speech recognition is not supported in this browser`;
+        }
+        if (statusEl) {
+          statusEl.innerHTML = `<strong>Voice Recognition Unavailable:</strong> This browser does not expose the Web Speech API. Type your answer in the text box below.`;
+        }
+      } else {
+        if (diagStt) {
+          diagStt.textContent = `Ready (en-US)`;
+          diagStt.className = `diag-val ok`;
+        }
+      }
+    }
+
+    function toggleSpeechRecognition() {
+      if (runtime.isListeningMic) {
+        stopSpeechRecognition();
+        return;
+      }
+      startSpeechRecognition();
+    }
+
+    function startSpeechRecognition() {
+      var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var statusEl = document.getElementById(`stt-status-text`);
+      var inputEl = document.getElementById(`answer-input`);
+      if (!SpeechRec) {
+        if (statusEl) {
+          statusEl.innerHTML = `<strong>Speech-to-Text Unavailable:</strong> Please type your answer below.`;
+        }
+        return;
+      }
+
+      stopAllAudioPlayback();
+      ensureAudioContext();
+      playUiChime(`mic-start`);
+
+      try {
+        var rec = new SpeechRec();
+        rec.lang = `en-US`;
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 3;
+        runtime.recognition = rec;
+        runtime.isListeningMic = true;
+        updateMicButtonUi(true);
+        setVizStatus(`Microphone listening… speak clearly in English`, `Listening`);
+
+        if (statusEl) {
+          statusEl.innerHTML = `<strong>Listening now…</strong> Speak your answer clearly, then pause or click “Stop Listening.”`;
+        }
+
+        /* Optional mic waveform via getUserMedia (non-blocking) */
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+            if (!runtime.isListeningMic) {
+              stream.getTracks().forEach(function(tr) { tr.stop(); });
+              return;
+            }
+            runtime.micStream = stream;
+            var ctx = ensureAudioContext();
+            if (ctx) {
+              var src = ctx.createMediaStreamSource(stream);
+              var analyser = ctx.createAnalyser();
+              analyser.fftSize = 64;
+              src.connect(analyser);
+              runtime.micAnalyser = analyser;
+              runtime.micDataArray = new Uint8Array(analyser.frequencyBinCount);
+            }
+          }).catch(function() {});
+        }
+
+        var baselineText = inputEl ? inputEl.value.trim() : ``;
+
+        rec.onresult = function(event) {
+          var interim = ``;
+          var bestFinal = ``;
+          var allAlternatives = [];
+
+          for (var i = event.resultIndex; i < event.results.length; i++) {
+            var res = event.results[i];
+            if (res.isFinal) {
+              for (var a = 0; a < res.length; a++) {
+                allAlternatives.push(res[a].transcript.trim());
+              }
+              bestFinal = res[0].transcript.trim();
+            } else {
+              interim += res[0].transcript;
+            }
+          }
+
+          /* Choose alternative that best matches expected keywords if multiple exist */
+          if (allAlternatives.length > 1) {
+            var q = LESSON_QUESTIONS[appState.currentIndex];
+            for (var k = 0; k < allAlternatives.length; k++) {
+              if (evaluateResponseText(q, allAlternatives[k]).status === `correct`) {
+                bestFinal = allAlternatives[k];
+                break;
+              }
+            }
+          }
+
+          var combined = bestFinal || interim;
+          if (inputEl && combined) {
+            inputEl.value = baselineText ? (baselineText + ` ` + combined) : combined;
+            handleAnswerDraftInput(inputEl.value);
+          }
+
+          if (bestFinal && statusEl) {
+            statusEl.innerHTML = `<strong>Heard:</strong> “${escapeHtml(bestFinal)}” — click <strong>Check Answer</strong> below.`;
+          }
+        };
+
+        rec.onerror = function(ev) {
+          var reason = ev && ev.error ? ev.error : `unknown`;
+          var msg = `Voice recognition stopped (${reason}). Type your answer below or try speaking again.`;
+          if (reason === `not-allowed` || reason === `service-not-allowed`) {
+            msg = `Microphone access was blocked by the browser or iframe. Use the text box below to type your answer.`;
+          } else if (reason === `no-speech`) {
+            msg = `No speech was detected. Try speaking closer to your microphone or type your answer below.`;
+          } else if (reason === `network`) {
+            msg = `Speech recognition network service is unreachable here. Type your answer in the text box below.`;
+          }
+          if (statusEl) statusEl.innerHTML = `<strong>Mic Notice:</strong> ` + escapeHtml(msg);
+          cleanupMicState();
+        };
+
+        rec.onend = function() {
+          cleanupMicState();
+        };
+
+        rec.start();
+      } catch (err) {
+        if (statusEl) {
+          statusEl.innerHTML = `<strong>Voice Recognition Unavailable:</strong> Could not start microphone. Please type your answer below.`;
+        }
+        cleanupMicState();
+      }
+    }
+
+    function stopSpeechRecognition() {
+      playUiChime(`mic-stop`);
+      if (runtime.recognition) {
+        try { runtime.recognition.stop(); } catch (e) {}
+      }
+      cleanupMicState();
+    }
+
+    function cleanupMicState() {
+      runtime.isListeningMic = false;
+      updateMicButtonUi(false);
+      setVizStatus(null, `Ready`);
+      if (runtime.micStream) {
+        runtime.micStream.getTracks().forEach(function(tr) { tr.stop(); });
+        runtime.micStream = null;
+      }
+      runtime.micAnalyser = null;
+      runtime.micDataArray = null;
+    }
+
+    function updateMicButtonUi(listening) {
+      var btn = document.getElementById(`btn-mic-toggle`);
+      var label = document.getElementById(`btn-mic-label`);
+      if (btn) {
+        if (listening) btn.classList.add(`listening`);
+        else btn.classList.remove(`listening`);
+      }
+      if (label) {
+        label.textContent = listening ? `Stop Listening` : `Speak Answer`;
+      }
+    }
+
+    /* =========================================================================
+       6. COMPREHENSION EVALUATION & NORMALIZATION
+       ========================================================================= */
+    function normalizeText(str) {
+      var s = String(str || ``).toLowerCase();
+      s = s.replace(/nineteen\s+thousand/g, `19000`);
+      s = s.replace(/one\s+hundred/g, `100`);
+      s = s.replace(/sixty/g, `60`);
+      s = s.replace(/forty/g, `40`);
+      s = s.replace(/twenty/g, `20`);
+      s = s.replace(/u\.?\s*s\.?/g, `us`);
+      s = s.replace(/19,000/g, `19000`);
+      s = s.replace(/['’".,!?;:()\-]/g, ` `);
+      s = s.replace(/\s+/g, ` `).trim();
+      return s;
+    }
+
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      var m = a.length;
+      var n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      var dp = [];
+      for (var i = 0; i <= m; i++) dp[i] = [i];
+      for (var j = 0; j <= n; j++) dp[0][j] = j;
+      for (var r = 1; r <= m; r++) {
+        for (var c = 1; c <= n; c++) {
+          var cost = a.charAt(r - 1) === b.charAt(c - 1) ? 0 : 1;
+          dp[r][c] = Math.min(dp[r - 1][c] + 1, dp[r][c - 1] + 1, dp[r - 1][c - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function matchesKeyword(normInput, keyword) {
+      var normKey = normalizeText(keyword);
+      if (!normKey) return false;
+      if (normInput.indexOf(normKey) !== -1) return true;
+
+      /* Fuzzy tolerance for speech-to-text phonetic slips on multi-char words */
+      if (normKey.length >= 6 && normKey.indexOf(` `) === -1) {
+        var words = normInput.split(` `);
+        for (var i = 0; i < words.length; i++) {
+          if (words[i].length >= 5 && levenshtein(words[i], normKey) <= 1) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function evaluateResponseText(questionObj, rawText) {
+      var norm = normalizeText(rawText);
+      if (!norm || norm.length < 2) {
+        return {
+          status: `empty`,
+          points: 0,
+          headline: `Please speak or type an answer first`,
+          detail: `Click “Speak Answer” to use voice recognition, or type a short answer in the box above before checking.`
+        };
+      }
+
+      var matchedGroups = 0;
+      questionObj.requiredGroups.forEach(function(group) {
+        var hit = group.some(function(kw) { return matchesKeyword(norm, kw); });
+        if (hit) matchedGroups += 1;
+      });
+
+      if (matchedGroups === questionObj.requiredGroups.length) {
+        return {
+          status: `correct`,
+          points: 100,
+          headline: `Correct! (+100 comprehension points)`,
+          detail: `Your answer matches the key detail from the VOA Lesson 25 dialogue.`
+        };
+      }
+
+      var partialHit = matchedGroups > 0 || (questionObj.partialGroups || []).some(function(group) {
+        return group.some(function(kw) { return matchesKeyword(norm, kw); });
+      });
+
+      if (partialHit) {
+        return {
+          status: `partial`,
+          points: 50,
+          headline: `Almost there! (+50 partial points)`,
+          detail: `You caught part of the answer. Listen to the clip once more and include the full detail.`
+        };
+      }
+
+      return {
+        status: `wrong`,
+        points: 0,
+        headline: `Not quite — listen again`,
+        detail: `Try playing the clip at 0.75× speed or opening the Listening Hint, then speak or type your answer again.`
+      };
+    }
+
+    /* =========================================================================
+       7. UI ACTIONS & RENDERING
+       ========================================================================= */
+    function handleAnswerDraftInput(val) {
+      var q = LESSON_QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      appState.answers[q.id] = val;
+      persistState();
+    }
+
+    function checkCurrentAnswer() {
+      var q = LESSON_QUESTIONS[appState.currentIndex];
+      var inputEl = document.getElementById(`answer-input`);
+      if (!q || !inputEl) return;
+
+      var raw = inputEl.value;
+      appState.answers[q.id] = raw;
+
+      var result = evaluateResponseText(q, raw);
+      if (result.status === `empty`) {
+        renderFeedbackCard(result, q, true);
+        return;
+      }
+
+      appState.evaluations[q.id] = result;
+      if (result.status === `correct` && q.symbolReward && appState.unlockedSymbols.indexOf(q.symbolReward) === -1) {
+        appState.unlockedSymbols.push(q.symbolReward);
+      }
+
+      playUiChime(result.status);
+      renderFeedbackCard(result, q, false);
+      renderSummaryMetrics();
+      renderQuestionIndexList();
+      updateCurrentStatusChip();
+      persistState();
+    }
+
+    function clearCurrentAnswer() {
+      var q = LESSON_QUESTIONS[appState.currentIndex];
+      var inputEl = document.getElementById(`answer-input`);
+      var fbCard = document.getElementById(`feedback-card`);
+      if (inputEl) inputEl.value = ``;
+      if (q) {
+        delete appState.answers[q.id];
+        delete appState.evaluations[q.id];
+      }
+      if (fbCard) fbCard.hidden = true;
+      renderSummaryMetrics();
+      renderQuestionIndexList();
+      updateCurrentStatusChip();
+      persistState();
+    }
+
+    function toggleHint() {
+      var hintBox = document.getElementById(`question-hint-box`);
+      var btnLabel = document.getElementById(`btn-hint-label`);
+      if (!hintBox) return;
+      var willShow = hintBox.hidden;
+      hintBox.hidden = !willShow;
+      if (btnLabel) btnLabel.textContent = willShow ? `Hide Listening Hint` : `Show Listening Hint`;
+    }
+
+    function toggleClipScript() {
+      appState.showScript = !appState.showScript;
+      renderClipScriptState();
+      persistState();
+    }
+
+    function renderClipScriptState() {
+      var box = document.getElementById(`clip-dialogue-box`);
+      var btnLabel = document.getElementById(`btn-toggle-script-label`);
+      if (box) box.hidden = !appState.showScript;
+      if (btnLabel) {
+        btnLabel.textContent = appState.showScript ? `Hide Dialogue Excerpt` : `Show Dialogue Excerpt`;
+      }
+    }
+
+    function toggleFullScript() {
+      var body = document.getElementById(`full-script-body`);
+      var btn = document.getElementById(`btn-full-script`);
+      var tag = document.getElementById(`full-script-toggle-tag`);
+      if (!body) return;
+      var willExpand = body.hidden;
+      body.hidden = !willExpand;
+      if (btn) btn.setAttribute(`aria-expanded`, willExpand ? `true` : `false`);
+      if (tag) tag.textContent = willExpand ? `Collapse Script` : `Expand Script`;
+    }
+
+    function setPlaybackSpeed(rate) {
+      appState.playbackRate = rate;
+      var buttons = document.querySelectorAll(`.speed-btn`);
+      buttons.forEach(function(b) {
+        var r = parseFloat(b.getAttribute(`data-rate`));
+        b.setAttribute(`aria-pressed`, r === rate ? `true` : `false`);
+      });
+      refreshFallbackHtml5Audio();
+      persistState();
+    }
+
+    function changeAudioMode(mode) {
+      appState.audioMode = mode;
+      stopAllAudioPlayback();
+      var label = mode === `tts` ? `Native TTS` : (mode === `hybrid` ? `HTML5 + Web Audio` : `Auto`);
+      updateEngineBadge(label);
+      persistState();
+    }
+
+    function selectQuestion(index) {
+      if (index < 0 || index >= LESSON_QUESTIONS.length) return;
+      stopAllAudioPlayback();
+      if (runtime.isListeningMic) stopSpeechRecognition();
+      appState.currentIndex = index;
+      renderActiveQuestion();
+      renderQuestionIndexList();
+      persistState();
+    }
+
+    function goToPrevQuestion() {
+      if (appState.currentIndex > 0) selectQuestion(appState.currentIndex - 1);
+    }
+
+    function goToNextQuestion() {
+      if (appState.currentIndex < LESSON_QUESTIONS.length - 1) selectQuestion(appState.currentIndex + 1);
+    }
+
+    function renderActiveQuestion() {
+      var q = LESSON_QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      var numEl = document.getElementById(`q-number-label`);
+      var sceneEl = document.getElementById(`q-scene-tag`);
+      var spkEl = document.getElementById(`q-speakers-tag`);
+      var promptEl = document.getElementById(`active-question-title`);
+      var hintBox = document.getElementById(`question-hint-box`);
+      var hintLabel = document.getElementById(`btn-hint-label`);
+      var inputEl = document.getElementById(`answer-input`);
+      var prevBtn = document.getElementById(`btn-prev-q`);
+      var nextBtn = document.getElementById(`btn-next-q`);
+
+      if (numEl) numEl.textContent = `QUESTION ${q.indexLabel} OF 08`;
+      if (sceneEl) sceneEl.textContent = q.scene;
+      if (spkEl) spkEl.textContent = q.speakers;
+      if (promptEl) promptEl.textContent = q.question;
+
+      if (hintBox) {
+        hintBox.textContent = q.hint;
+        hintBox.hidden = true;
+      }
+      if (hintLabel) hintLabel.textContent = `Show Listening Hint`;
+
+      if (inputEl) {
+        inputEl.value = appState.answers[q.id] || ``;
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentIndex === LESSON_QUESTIONS.length - 1;
+
+      /* Render dialogue lines */
+      var box = document.getElementById(`clip-dialogue-box`);
+      if (box) {
+        box.innerHTML = q.lines.map(function(line) {
+          return `<div class="dialogue-line">
+            <span class="dialogue-speaker">${escapeHtml(line.speaker)}</span>
+            <span class="dialogue-text">${escapeHtml(line.text)}</span>
+          </div>`;
+        }).join(``);
+      }
+      renderClipScriptState();
+
+      /* Render saved evaluation if present */
+      var savedEval = appState.evaluations[q.id];
+      var fbCard = document.getElementById(`feedback-card`);
+      if (savedEval) {
+        renderFeedbackCard(savedEval, q, false);
+      } else if (fbCard) {
+        fbCard.hidden = true;
+      }
+
+      updateCurrentStatusChip();
+      refreshFallbackHtml5Audio();
+    }
+
+    function updateCurrentStatusChip() {
+      var q = LESSON_QUESTIONS[appState.currentIndex];
+      var chip = document.getElementById(`q-status-chip`);
+      if (!q || !chip) return;
+      var ev = appState.evaluations[q.id];
+      chip.className = `tag`;
+      if (!ev) {
+        chip.textContent = `Unanswered`;
+        chip.classList.add(`tag-status-info`);
+      } else if (ev.status === `correct`) {
+        chip.textContent = `Correct · 100 pts`;
+        chip.classList.add(`tag-status-ok`);
+      } else if (ev.status === `partial`) {
+        chip.textContent = `Partial · 50 pts`;
+        chip.classList.add(`tag-status-warn`);
+      } else {
+        chip.textContent = `Try Again`;
+        chip.classList.add(`tag-status-err`);
+      }
+    }
+
+    function renderFeedbackCard(result, questionObj, hideModel) {
+      var card = document.getElementById(`feedback-card`);
+      var titleEl = document.getElementById(`feedback-title`);
+      var detailEl = document.getElementById(`feedback-detail`);
+      var modelEl = document.getElementById(`feedback-model`);
+      if (!card || !titleEl || !detailEl || !modelEl) return;
+
+      card.hidden = false;
+      card.className = `feedback-card`;
+      if (result.status === `correct`) card.classList.add(`is-correct`);
+      else if (result.status === `partial`) card.classList.add(`is-partial`);
+      else card.classList.add(`is-wrong`);
+
+      titleEl.textContent = result.headline;
+      detailEl.textContent = result.detail;
+
+      if (hideModel || result.status === `wrong`) {
+        modelEl.hidden = true;
+        modelEl.textContent = ``;
+      } else {
+        modelEl.hidden = false;
+        var rewardNote = (result.status === `correct` && questionObj.symbolReward)
+          ? ` Unlocked Catch Americana symbol!`
+          : ``;
+        modelEl.innerHTML = `<strong>Model Answer:</strong> ${escapeHtml(questionObj.modelAnswer)}${escapeHtml(rewardNote)}`;
+      }
+    }
+
+    function renderSummaryMetrics() {
+      var completed = 0;
+      var totalScore = 0;
+
+      LESSON_QUESTIONS.forEach(function(q) {
+        var ev = appState.evaluations[q.id];
+        if (ev) {
+          totalScore += (ev.points || 0);
+          if (ev.status === `correct` || ev.status === `partial`) completed += 1;
+        }
+      });
+
+      var pct = Math.round((completed / LESSON_QUESTIONS.length) * 100);
+      var progEl = document.getElementById(`kpi-progress`);
+      var progSub = document.getElementById(`kpi-progress-sub`);
+      var progBar = document.getElementById(`kpi-progress-bar`);
+      var scoreEl = document.getElementById(`kpi-score`);
+      var symEl = document.getElementById(`kpi-symbols`);
+
+      if (progEl) progEl.textContent = `${completed} / ${LESSON_QUESTIONS.length}`;
+      if (progSub) {
+        progSub.textContent = completed === LESSON_QUESTIONS.length
+          ? `All 8 comprehension checks completed`
+          : `${LESSON_QUESTIONS.length - completed} remaining in Lesson 25`;
+      }
+      if (progBar) progBar.style.width = `${pct}%`;
+      if (scoreEl) scoreEl.textContent = `${totalScore} pts`;
+      if (symEl) symEl.textContent = `${appState.unlockedSymbols.length} / 4`;
+
+      var chips = document.querySelectorAll(`.symbol-chip`);
+      chips.forEach(function(c) {
+        var key = c.getAttribute(`data-symbol`);
+        if (appState.unlockedSymbols.indexOf(key) !== -1) c.classList.add(`unlocked`);
+        else c.classList.remove(`unlocked`);
+      });
+    }
+
+    function renderQuestionIndexList() {
+      var list = document.getElementById(`question-index-list`);
+      if (!list) return;
+      list.innerHTML = LESSON_QUESTIONS.map(function(q, idx) {
+        var ev = appState.evaluations[q.id];
+        var badgeText = `Open`;
+        var badgeClass = `q-index-badge`;
+        if (ev && ev.status === `correct`) {
+          badgeText = `100`;
+          badgeClass += ` done`;
+        } else if (ev && ev.status === `partial`) {
+          badgeText = `50`;
+          badgeClass += ` partial`;
+        } else if (ev && ev.status === `wrong`) {
+          badgeText = `Retry`;
+        }
+        var isCurrent = idx === appState.currentIndex ? `aria-current="step"` : ``;
+        return `<li>
+          <button type="button" class="q-index-btn" ${isCurrent} onclick="selectQuestion(${idx})">
+            <span class="index-num">${q.indexLabel}</span>
+            <span class="q-index-title">${escapeHtml(q.title)}</span>
+            <span class="${badgeClass}">${badgeText}</span>
+          </button>
+        </li>`;
+      }).join(``);
+    }
+
+    function renderVocabAndFullScript() {
+      var vocabGrid = document.getElementById(`vocab-grid`);
+      if (vocabGrid) {
+        vocabGrid.innerHTML = VOCAB_ITEMS.map(function(term, i) {
+          return `<button type="button" class="vocab-btn" onclick="speakVocabIndex(${i})">
+            <i data-lucide="volume-2" class="icon-sm" aria-hidden="true"></i>
+            <span>${escapeHtml(term)}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      var fullBody = document.getElementById(`full-script-body`);
+      if (fullBody) {
+        fullBody.innerHTML = FULL_DIALOGUE.map(function(line) {
+          return `<div class="dialogue-line">
+            <span class="dialogue-speaker">${escapeHtml(line.speaker)}</span>
+            <span class="dialogue-text">${escapeHtml(line.text)}</span>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    function speakVocabIndex(idx) {
+      var term = VOCAB_ITEMS[idx];
+      if (term) speakSinglePhrase(term);
+    }
+
+    function updateDiagnostics() {
+      var diagTts = document.getElementById(`diag-tts`);
+      var diagWebAudio = document.getElementById(`diag-webaudio`);
+
+      var hasTts = Boolean(window.speechSynthesis && typeof SpeechSynthesisUtterance !== `undefined`);
+      var voices = hasTts ? (window.speechSynthesis.getVoices() || []) : [];
+      runtime.ttsVoices = voices;
+
+      if (diagTts) {
+        if (hasTts && voices.length > 0) {
+          diagTts.textContent = `${voices.length} voices ready`;
+          diagTts.className = `diag-val ok`;
+        } else if (hasTts) {
+          diagTts.textContent = `0 voices (Fallback ready)`;
+          diagTts.className = `diag-val warn`;
+        } else {
+          diagTts.textContent = `Unavailable (Fallback ready)`;
+          diagTts.className = `diag-val warn`;
+        }
+      }
+
+      var hasAudioCtx = Boolean(window.AudioContext || window.webkitAudioContext);
+      if (diagWebAudio) {
+        diagWebAudio.textContent = hasAudioCtx ? `HTML5 WAV + AudioContext` : `HTML5 WAV Only`;
+        diagWebAudio.className = `diag-val ok`;
+      }
+    }
+
+    function resetAllProgress(btn) {
+      var msgEl = document.getElementById(`sidebar-action-msg`);
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.querySelector(`span`).textContent = `Confirm Reset`;
+        if (msgEl) msgEl.textContent = `Click “Confirm Reset” to clear all answers and scores.`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.querySelector(`span`).textContent = `Reset Progress`;
+            if (msgEl) msgEl.textContent = ``;
+          }
+        }, 4000);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.querySelector(`span`).textContent = `Reset Progress`;
+      }
+
+      appState.currentIndex = 0;
+      appState.answers = {};
+      appState.evaluations = {};
+      appState.unlockedSymbols = [];
+      renderActiveQuestion();
+      renderSummaryMetrics();
+      renderQuestionIndexList();
+      persistState();
+      if (msgEl) msgEl.textContent = `All answers and scores cleared.`;
+    }
+
+    function exportProgressReport() {
+      var lines = [
+        `VOA Lesson 25: "Watch Out!" — Listening & Speech Comprehension Report`,
+        `====================================================================`,
+        ``
+      ];
+      var total = 0;
+      LESSON_QUESTIONS.forEach(function(q) {
+        var ans = appState.answers[q.id] || `(no answer)`;
+        var ev = appState.evaluations[q.id];
+        var pts = ev ? ev.points : 0;
+        total += pts;
+        lines.push(`${q.indexLabel}. ${q.question}`);
+        lines.push(`   Your answer: ${ans}`);
+        lines.push(`   Score: ${pts} pts | Model answer: ${q.modelAnswer}`);
+        lines.push(``);
+      });
+      lines.push(`Total Score: ${total} / 800 pts`);
+      lines.push(`Unlocked Symbols: ${appState.unlockedSymbols.join(`, `) || `None yet`}`);
+
+      var report = lines.join(`\n`);
+      var msgEl = document.getElementById(`sidebar-action-msg`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `voa_lesson_25_listening_report.txt`
+        });
+        if (msgEl) msgEl.textContent = `Exported voa_lesson_25_listening_report.txt`;
+      } else {
+        var blob = new Blob([report], { type: `text/plain` });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement(`a`);
+        link.href = url;
+        link.download = `voa_lesson_25_listening_report.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        if (msgEl) msgEl.textContent = `Downloaded voa_lesson_25_listening_report.txt`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    /* =========================================================================
+       8. BOOTSTRAP & LIFECYCLE
+       ========================================================================= */
+    async function initApp() {
+      await loadSavedState();
+
+      var modeSelect = document.getElementById(`audio-mode-select`);
+      if (modeSelect) modeSelect.value = appState.audioMode;
+
+      setPlaybackSpeed(appState.playbackRate);
+      renderVocabAndFullScript();
+      renderActiveQuestion();
+      renderSummaryMetrics();
+      renderQuestionIndexList();
+      initSpeechRecognitionSupport();
+      updateDiagnostics();
+
+      if (window.speechSynthesis && typeof window.speechSynthesis.onvoiceschanged !== `undefined`) {
+        window.speechSynthesis.onvoiceschanged = updateDiagnostics;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      var fallbackAudio = document.getElementById(`fallback-audio-el`);
+      if (fallbackAudio) {
+        fallbackAudio.addEventListener(`play`, function() {
+          runtime.isPlaying = true;
+          runtime.vizActiveLevel = 0.65;
+          updatePlayButtonUi(true);
+          updateEngineBadge(`HTML5 Audio WAV`);
+          setVizStatus(`Playing via HTML5 Audio Player`, `WAV Fallback`);
+        });
+        fallbackAudio.addEventListener(`pause`, function() {
+          if (fallbackAudio.ended) return;
+          runtime.isPlaying = false;
+          runtime.vizActiveLevel = 0;
+          updatePlayButtonUi(false);
+          setVizStatus(null, `Paused`);
+        });
+        fallbackAudio.addEventListener(`ended`, function() {
+          runtime.isPlaying = false;
+          runtime.vizActiveLevel = 0;
+          updatePlayButtonUi(false);
+          setVizStatus(null, `Ready`);
+        });
+      }
+
+      startVisualizerLoop();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
